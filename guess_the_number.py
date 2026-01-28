@@ -35,16 +35,21 @@ def main():
     (low, high) = configure_range()
     secret = generate_secret(low, high)
 
+    count = 0
+
     while True:
         guess = get_guess()
+        count += 1
         result = check_guess(guess, secret)
         print(result)
 
         if result == correct:
             break
 
-    print('Thanks for playing the game!')
 
+
+    print('Thanks for playing the game!')
+    print(f'It took {count} time(s) to guess the secret number!')
 
 if __name__ == '__main__':
     main()
