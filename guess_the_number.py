@@ -17,8 +17,11 @@ def generate_secret(low, high):
 
 def get_guess():
     """ get user's guess, as an integer number """
-    return int(input('Guess the secret number? '))
-
+    while True:
+        user_input=input('Guess the secret number? ')
+        if user_input.isdigit():
+            return  int(user_input)
+        print('please enter a valid number.') 
 
 def check_guess(guess, secret):
     """ compare guess and secret, return string describing result of comparison """
