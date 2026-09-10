@@ -17,7 +17,11 @@ def generate_secret(low, high):
 
 def get_guess():
     """ get user's guess, as an integer number """
-    return int(input('Guess the secret number? '))
+    try:
+        int(input('Guess the secret number? '))
+    except Exception as e:
+        print("Opps! There's an error!")
+        print(e)
 
 
 def check_guess(guess, secret):
